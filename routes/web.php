@@ -1,18 +1,23 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+use App\Http\Controllers\PostController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
-
-Route::get('/', function () {
-    return view("home");
+// ✅ صفحة التسجيل
+Route::get('/registre', function () {
+    return view('registre');
 });
+
+// ✅ معالجة التسجيل
+Route::post('/registre/submit', function (Request $request) {
+    $request->all();
+    return redirect('/registre');
+});
+
+// ✅ Routes des posts (خارج من route ديال registre)
+Route::get('/posts', [PostController::class, 'index']);      // عرض جميع البوستات
+Route::post('/posts', [PostController::class, 'store']);     // إنشاء بوست جديد
+Route::get('/posts/{id}', [PostController::class, 'show']);  // عرض بوست معين
+Route::put('/posts/{id}', [PostController::class, 'update']); // تعديل بوست
+Route::delete('/posts/{id}', [PostController::class, 'destroy']); // حذف بوست

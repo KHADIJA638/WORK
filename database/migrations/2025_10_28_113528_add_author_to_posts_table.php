@@ -11,16 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('employees', function (Blueprint $table) {
-            $table->id();
-            $table->string("nom");
-            $table->string("prenom");
-            $table->string("email");
-            $table->string("poste");
-            $table->timestamps();
+        Schema::table('posts', function (Blueprint $table) {
+            $table->string('author')->after('title'); // ✅ Ajout après 'title'
         });
-
-
     }
 
     /**
@@ -28,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('employee');
+        Schema::table('posts', function (Blueprint $table) {
+            $table->string('author')->after('title'); // ✅ Ajout après 'title'
+        });
     }
 };
